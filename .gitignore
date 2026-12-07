@@ -9,9 +9,6 @@ data/training/
 models/
 results/predictions/
 
-# Archived first attempt (Feng labels) and old notebook versions
-_archive_feng/
-
 # System and cache files
 .DS_Store
 __pycache__/

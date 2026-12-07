@@ -1,4 +1,4 @@
 part,share_of_labelled_area,IoU,F1
-built by 2020 (seen),0.424,0.98,0.99
-built after 2020 (unseen),0.576,0.854,0.921
-whole scene,1.0,0.903,0.949
+built by 2020 (seen),0.427,0.975,0.988
+built after 2020 (unseen),0.573,0.93,0.964
+whole scene,1.0,0.949,0.974

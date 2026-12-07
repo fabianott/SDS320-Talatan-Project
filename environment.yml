@@ -3,7 +3,7 @@
 # Activate it with: conda activate sds320-talatan
 #
 # This is a reduced version of the course environment: it holds the packages
-# the six notebooks actually import, nothing else.
+# the seven notebooks actually import, nothing else.
 
 name: sds320-talatan
 

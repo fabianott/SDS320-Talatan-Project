@@ -2,7 +2,7 @@
 #
 # Run all notebooks once, in order, and write the outputs back into them.
 #
-#   conda activate sds320
+#   conda activate sds320-talatan
 #   caffeinate -i ./run_all.sh
 #
 # caffeinate keeps the Mac awake for as long as the script runs; without it a

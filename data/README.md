@@ -22,50 +22,19 @@ Everything else in `data/` is derived from these two by the notebooks.
 | **Processing notes** | See section 4 below. |
 | **Can the data be shared publicly?** | Yes, but it is not included in this repository because of its size. `notebooks/01_data_search.ipynb` downloads every scene again with the same query, so the repository stays reproducible without them. |
 
-**Why these scenes.** Cloud and snow cover are not taken from the tile-wide
-metadata, which describes a 110 by 110 km tile and says little about the park.
-Instead `01_data_search.ipynb` reads the Scene Classification Layer at 60 m and
-counts the classes cloud (8, 9), cirrus (10), cloud shadow (3) and snow (11)
-inside a 300 m buffer around the labelled park area. A scene is accepted only
-below 0.5 % affected pixels over the park and 5 % over the whole box.
-
-The yearly scenes from 2016 to 2026 all come from the window 15 August to 31 October,
-so that sun angle and vegetation state stay close to the training data and the
-annual areas remain comparable. Within that window the clearest day is picked
-automatically, with four exceptions chosen by hand: 18 October 2016, because the
-park is clearer than on the automatic pick (15 October), and 29 September 2022,
-13 October 2025 and 3 October 2026, because on the automatic picks (17 October 2022,
-18 October 2025, 6 October 2026) the model maps less PV area than in the year
-before (with the earlier four-band model; the dates were kept for the six-band model). The independent test scene of 2026 stays 6 October, the date of the hand labels. A scene from January 2026 was discarded during
-the project: frost and a low sun made the modules brighter than anything in the
-training data.
-
-**Golmud transfer test.** For the transfer test in notebook 06, the scene of
-6 November 2026 is loaded for the Golmud solar park, with the same bands and
-resolution but in EPSG:32646 (UTM zone 46N), the native zone there. Two extents are
-used: the hand labels plus 1.5 km (95.074 to 95.292 E, 36.309 to 36.438 N) and the
-labels plus 10 km, computed in the notebook.
-
-**Further parks.** Notebook 07 loads one scene each for Khavda, India (2026-10-04,
-69.25 to 69.65 E, 23.95 to 24.22 N, UTM 42N), the Energiepark Witznitz, Germany
-(2026-08-15, 12.37 to 12.47 E, 51.14 to 51.20 N, UTM 33N), Francisco Pizarro, Spain
-(2026-10-14, 5.750 to 5.625 W, 39.505 to 39.612 N, UTM 30N) and Núñez de Balboa,
-Spain (2026-10-27, 6.272 to 6.180 W, 38.417 to 38.489 N, UTM 29N), each in its
-native UTM zone. There are no hand labels for these parks.
-
 ---
 
 ## 2. Hand labels of the photovoltaic area
 
 | Field | Value |
 | --- | --- |
-| **Dataset name** | `own_labels_<date>.shp`, eight shapefiles |
+| **Dataset name** | `own_labels_<date>.shp` (eight shapefiles) and `golmud_labels_2026-11-06.shp` |
 | **Provider** | Digitised by the author (Fabian Ott) |
 | **URL or access route** | In this repository under `data/raw/vectors/`. Not available anywhere else. |
 | **Download date** | Created 15 November 2026, not downloaded |
 | **Spatial coverage** | The built photovoltaic area inside the bounding box above |
-| **Temporal coverage** | Seven dates in 2020 for training, plus 6 October 2026 for testing |
-| **Format** | ESRI Shapefile, polygons, 252 to 363 features per date, about 440 KB in total. Each file consists of six parts (`.shp`, `.shx`, `.dbf`, `.prj`, `.cpg`, `.qmd`) which must stay together. |
+| **Temporal coverage** | Seven dates in 2020 for training, 6 October 2026 for testing, and 6 November 2026 for the Golmud transfer test |
+| **Format** | ESRI Shapefile, polygons, 77 to 243 polygons per date, about 440 KB in total. The files also hold empty records left over from editing in QGIS; the notebooks drop them. Each file consists of six parts (`.shp`, `.shx`, `.dbf`, `.prj`, `.cpg`, `.qmd`) which must stay together. |
 | **Coordinate reference system** | EPSG:32647, identical to the imagery |
 | **Licence** | CC BY 4.0, free to reuse with attribution |
 | **Processing notes** | Digitised in QGIS directly on the Sentinel-2 scene of the same date, at a display scale of about 1:10,000, using a four-band display with fixed minimum and maximum values so that brightness stays comparable across dates. The 23 December 2020 scene was labelled first; each earlier date was then derived from the next later one by copying it and removing the blocks that had not yet been built. Access lanes and unbuilt patches inside a block were cut out as holes where they are wider than roughly 30 m. The labels for 6 October 2026 were drawn independently and never used for training. |
