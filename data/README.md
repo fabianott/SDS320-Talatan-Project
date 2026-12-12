@@ -34,8 +34,8 @@ Everything else in `data/` is derived from these two by the notebooks.
 | **Download date** | Created 15 November 2026, not downloaded |
 | **Spatial coverage** | The built photovoltaic area inside the bounding box above |
 | **Temporal coverage** | Seven dates in 2020 for training, 6 October 2026 for testing, and 6 November 2026 for the Golmud transfer test |
-| **Format** | ESRI Shapefile, polygons, 77 to 243 polygons per date, about 440 KB in total. The files also hold empty records left over from editing in QGIS; the notebooks drop them. Each file consists of six parts (`.shp`, `.shx`, `.dbf`, `.prj`, `.cpg`, `.qmd`) which must stay together. |
-| **Coordinate reference system** | EPSG:32647, identical to the imagery |
+| **Format** | ESRI Shapefile, polygons, 77 to 243 polygons per date, about 440 KB in total. The files also hold empty records left over from editing in QGIS; the notebooks drop them. Each file consists of six parts (`.shp`, `.shx`, `.dbf`, `.prj`, `.cpg`, `.qmd`; the Golmud labels have no `.qmd`) which must stay together. |
+| **Coordinate reference system** | EPSG:32647, identical to the imagery (Golmud labels: EPSG:32646, identical to the Golmud scene) |
 | **Licence** | CC BY 4.0, free to reuse with attribution |
 | **Processing notes** | Digitised in QGIS directly on the Sentinel-2 scene of the same date, at a display scale of about 1:10,000, using a four-band display with fixed minimum and maximum values so that brightness stays comparable across dates. The 23 December 2020 scene was labelled first; each earlier date was then derived from the next later one by copying it and removing the blocks that had not yet been built. Access lanes and unbuilt patches inside a block were cut out as holes where they are wider than roughly 30 m. The labels for 6 October 2026 were drawn independently and never used for training. |
 | **Can the data be shared publicly?** | Yes, and they are: they are tracked in this repository, because they are the one part of the input that cannot be regenerated. |

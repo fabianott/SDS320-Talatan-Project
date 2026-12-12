@@ -19,7 +19,7 @@ Coverage, CRS, licences and processing steps are documented in [`data/README.md`
 
 ## Methods
 
-1. **Scene selection.** Clouds and snow are screened over the park itself with the Scene Classification Layer. For the time series, the clearest scene between mid-August and the end of October is taken for each year.
+1. **Scene selection.** Clouds and snow are screened over the park itself with the Scene Classification Layer. For the time series, the clearest scene between mid-August and the end of October is taken for each year. For 2016, 2022, 2025 and 2026 a nearby day was chosen by visual inspection instead (see notebook 05).
 2. **Preprocessing.** Offset correction for processing baseline 04.00, scaling to 8 bit with one upper limit per band, and tiling into 384 × 384 px tiles.
 3. **Model.** U-Net with a ResNet34 encoder (`geoai`), trained for 50 epochs on six bands. The two shortwave infrared bands separate the dark modules from bright, dry soil.
 4. **Evaluation.** IoU, F1, precision and recall on the 2026 test scene, also separately for plants built before and after 2020, and on the Golmud solar park without retraining.
@@ -79,15 +79,16 @@ On Talatan, most errors are false positives along block edges and the tracks bet
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | PV area (km²) | 66.4 | 71.1 | 92.5 | 95.9 | 129.6 | 160.7 | 167.0 | 232.2 | 306.2 | 340.7 | 349.2 |
 
-Growth was strongest in 2023 and 2024 (about 65 and 74 km² per year) and almost paused in 2021/22 and 2025/26. Scene dates are listed in [`area_time_series.csv`](results/evaluation/area_time_series.csv).
+Growth was strongest in 2023 and 2024 (about 65 and 74 km² per year) and almost paused in 2021/22 and 2025/26. Scene dates are listed in [`area_time_series.csv`](results/evaluation/area_time_series.csv). The control points in that table compare the yearly scene with a hand label of a different day (2020-08-20 against the labels of 2020-12-23, 2026-10-03 against 2026-10-06). The park grew between August and December 2020, so the 2020 difference of −15 km² is mostly construction in those four months, not model error.
 
-Further figures: [error map 2026](results/figures/evaluation_2026-10-06.png), [growth map](results/figures/growth_map.png), [maps per year](results/figures/maps_per_year.png), [animation](results/figures/growth_animation.gif), [Golmud error map](results/figures/evaluation_golmud_2026-11-06.png). On the four further parks ([Khavda](results/figures/prediction_khavda_2026-10-04.png), [Witznitz](results/figures/prediction_witznitz_2026-08-15.png), [Francisco Pizarro](results/figures/prediction_pizarro_2026-10-14.png), [Núñez de Balboa](results/figures/prediction_balboa_2026-10-27.png)) the modules are found everywhere, including the Spanish tracker plants; areas are in [`area_transfer_sites.csv`](results/evaluation/area_transfer_sites.csv).
+Further figures: [error map 2026](results/figures/evaluation_2026-10-06.png), [growth map](results/figures/growth_map.png), [maps per year](results/figures/maps_per_year.png), [animation](results/figures/growth_animation.gif), [probability map 2026](results/figures/probability_2026-10-06.png), [Golmud error map](results/figures/evaluation_golmud_2026-11-06.png), [Golmud with 10 km margin](results/figures/evaluation_golmud_large_2026-11-06.png). On the four further parks ([Khavda](results/figures/prediction_khavda_2026-10-04.png), [Witznitz](results/figures/prediction_witznitz_2026-08-15.png), [Francisco Pizarro](results/figures/prediction_pizarro_2026-10-14.png), [Núñez de Balboa](results/figures/prediction_balboa_2026-10-27.png)) the modules are found everywhere, including the Spanish tracker plants ([overview](results/figures/transfer_sites_overview.png)). Areas are in [`area_transfer_sites.csv`](results/evaluation/area_transfer_sites.csv).
 
 ## Limitations
 
 - The model was trained on one park and one year. Transfer was measured on one other park (Golmud) in a similar setting; the four further parks were only checked visually.
 - The model partly includes block edges and the tracks between blocks, so absolute areas are about 2 to 3 % too high. Year-to-year differences of a few km² are not meaningful; only the trend is.
 - The test scene is independent in time but not fully in space: 43 % of its labelled area lies on plants already seen in training. The validation IoU (0.98) is optimistic for the same reason.
+- For three years (2022, 2025, 2026) the automatically chosen scene was replaced after the model missed parts of the park on it. This choice depends on the model output and may make the time series smoother than it would be with a fixed rule.
 - All figures come from a single training run. The hand labels were drawn on the same 10 m imagery and are themselves uncertain at block edges.
 
 ## AI use
